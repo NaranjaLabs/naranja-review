@@ -1,0 +1,36 @@
+# Throw-away databases for the test suite (see scripts/test-all.sh).
+# Ports are high and unusual on purpose, so they do not clash with a local Postgres/MySQL.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: nrv
+      POSTGRES_PASSWORD: nrv
+      POSTGRES_DB: nrv
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nrv -d nrv"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: nrv
+      MYSQL_PASSWORD: nrv
+      MYSQL_DATABASE: nrv
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_bin"]
+    ports:
+      - "127.0.0.1:53306:3306"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -unrv -pnrv --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40

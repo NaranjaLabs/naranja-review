@@ -69,6 +69,14 @@ const UPSERT_AUTHOR = {
   mysql: "INSERT INTO nrv_authors (project, name, color) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE color = VALUES(color)",
 };
 
+// Idempotent on purpose: the DDL is IF NOT EXISTS, so two processes migrating at the same
+// moment both succeed and only one row is kept.
+const RECORD_MIGRATION = {
+  sqlite: `INSERT OR IGNORE INTO ${MIGRATIONS_TABLE} (id, applied_at) VALUES (?, ?)`,
+  postgres: `INSERT INTO ${MIGRATIONS_TABLE} (id, applied_at) VALUES (?, ?) ON CONFLICT (id) DO NOTHING`,
+  mysql: `INSERT IGNORE INTO ${MIGRATIONS_TABLE} (id, applied_at) VALUES (?, ?)`,
+};
+
 /** Drivers hand back different types (bigint strings, nulls, 0/1): normalise to the API shape. */
 const toNum = (v) => (v === null || v === undefined ? null : Number(v));
 /** @returns {Comment} */
@@ -125,7 +133,7 @@ export async function createStoreFromExecutor(db, { autoMigrate = true, randomId
         for (const m of migrations) {
           if (done.has(m.id)) continue;
           for (const statement of m.statements[db.dialect]) await db.run(statement);
-          await db.run(`INSERT INTO ${MIGRATIONS_TABLE} (id, applied_at) VALUES (?, ?)`, [m.id, now()]);
+          await db.run(RECORD_MIGRATION[db.dialect], [m.id, now()]);
           applied.push(m.id);
         }
         return applied;
