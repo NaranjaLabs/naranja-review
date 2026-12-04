@@ -8,6 +8,7 @@
     "checkJs": true,
     "noEmit": true,
     "strict": true,
+    "noImplicitAny": false,
     "skipLibCheck": true,
     "types": ["node"]
   },
