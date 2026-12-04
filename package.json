@@ -1,0 +1,66 @@
+{
+  "name": "naranja-review",
+  "version": "0.1.0",
+  "description": "A floating review/commenting toolbar for any website, plus a mountable Node.js server backed by SQLite, PostgreSQL or MySQL.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NaranjaLabs/naranja-review.git"
+  },
+  "keywords": [
+    "review",
+    "comments",
+    "annotations",
+    "feedback",
+    "toolbar",
+    "website"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "exports": {
+    "./server": "./src/server/index.js",
+    "./toolbar": "./src/toolbar/naranja-review.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "examples",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.js\"",
+    "test:all": "bash scripts/test-all.sh",
+    "start:example": "node examples/standalone/server.js"
+  },
+  "peerDependencies": {
+    "mysql2": ">=3",
+    "pg": ">=8"
+  },
+  "peerDependenciesMeta": {
+    "mysql2": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.16.0",
+    "express": "^5.3.0",
+    "globals": "^17.15.0",
+    "hono": "^4.13.23",
+    "jsdom": "^31.0.1",
+    "mysql2": "^3.26.1",
+    "pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}
