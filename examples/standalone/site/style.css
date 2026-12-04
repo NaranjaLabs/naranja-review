@@ -1,0 +1,8 @@
+body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #1a1a1a; background: #fafaf9; }
+header { display: flex; align-items: baseline; justify-content: space-between; padding: 24px 32px; border-bottom: 1px solid #e5e5e5; background: #fff; }
+header h1 { margin: 0; font-size: 28px; }
+nav a { margin-left: 16px; color: #c2410c; text-decoration: none; }
+main { max-width: 720px; margin: 0 auto; padding: 32px; }
+.card { margin: 24px 0; padding: 20px 24px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fff; }
+.card h2 { margin-top: 0; }
+kbd { padding: 1px 6px; border: 1px solid #ccc; border-radius: 4px; background: #f3f3f3; font: inherit; font-size: 14px; }

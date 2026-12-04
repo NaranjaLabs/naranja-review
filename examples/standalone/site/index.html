@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>naranja-review — standalone example</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="title">A page to review</h1>
+      <nav><a href="/">Home</a> <a href="/about">About</a></nav>
+    </header>
+    <main>
+      <p>
+        Press <kbd>C</kbd> (or click <strong>💬 Comment</strong> in the bar at the bottom), then click anywhere on the page to
+        leave a comment pinned to that element.
+      </p>
+      <section class="card">
+        <h2>Pricing</h2>
+        <p>Comments are saved in a SQLite file by the Node server that is serving this page.</p>
+      </section>
+      <section class="card">
+        <h2>Contact</h2>
+        <p>Reply to a thread, resolve it, reopen it, and pick your own color with the “Color” button.</p>
+      </section>
+    </main>
+
+    <!--
+      The only line needed to add the toolbar to a page. The server serves the script itself.
+      If the server is started with REVIEW_KEY, add data-key="<that key>".
+    -->
+    <script src="/api/review/toolbar.js" data-api="/api/review" data-project="standalone-demo"></script>
+  </body>
+</html>

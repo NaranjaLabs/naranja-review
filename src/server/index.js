@@ -6,6 +6,13 @@ export { createStore, createStoreFromExecutor } from "./store.js";
 export { migrations } from "./migrations.js";
 
 /**
+ * @typedef {import("./store.js").Store} Store
+ * @typedef {import("./store.js").StoreOptions} StoreOptions
+ * @typedef {import("./store.js").Comment} Comment
+ * @typedef {import("./core.js").ReviewOptions} ReviewOptions
+ */
+
+/**
  * Builds the review API once and exposes it for the framework you use.
  *
  *   const store = await createStore({ driver: "sqlite", path: "./data/review.db" });
