@@ -1,5 +1,5 @@
 // Standalone example: serves a static site plus the review API, with SQLite.
-// Same shape as how the original Axis review server ran: one process, one folder
+// Same shape as the original review server this project comes from: one process, one folder
 // of HTML, comments stored in a local SQLite file.
 //
 //   node examples/standalone/server.js
